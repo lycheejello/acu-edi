@@ -29,5 +29,5 @@ Current tables in `acu-inventory` (all ETL/BI sync tables populated by `acu-inve
 | `bi_sales_ledger` | Sales transactions |
 | `bi_shipments` | Shipment records |
 
-Note: The EDI processors query raw Acumatica tables (`SOOrder`, `SOLine`, `ARInvoice`, etc.) — these
-are not in `acu-inventory` and may be accessed via a linked server or a separate connection.
+Note: The EDI processors query raw Acumatica tables (`SOOrder`, `SOLine`, `ARInvoice`, etc.) directly
+via this SQL connection. For ad-hoc exploration of those tables, use the Acumatica MCP.
