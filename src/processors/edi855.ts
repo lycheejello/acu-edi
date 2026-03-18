@@ -56,7 +56,7 @@ function applyTemplate(template: string, header: Acu855Row, lines: Acu855Row[]):
 
 export async function runEdi855Endpoint(endpoint: Endpoint, config: AppConfig, storage: BlobStorageClient): Promise<ProcessResult> {
   let processed = 0, skipped = 0;
-  const rows = await query<Acu855Row>(config.mssql, endpoint.fetchSql);
+  const rows = await query<Acu855Row>(config.sqlConnectionString, endpoint.fetchSql);
   if (rows.length === 0) return { success: true, message: 'No 855 orders to process' };
   const orders = groupByOrder(rows);
   for (const [orderNbr, orderRows] of orders) {

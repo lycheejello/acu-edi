@@ -61,11 +61,11 @@ export default async function wsPlugin(
       case 'runepquery': {
         const epName = q['epname']; if (!epName) return fail(res, 'Missing epname');
         const ep = findEp(epName); if (!ep || !ep.fetchSql) return fail(res, `No SQL for endpoint: ${epName}`);
-        try { return ok(res, await query(config.mssql, ep.fetchSql)); } catch (err) { return fail(res, `Query failed: ${err}`); }
+        try { return ok(res, await query(config.sqlConnectionString, ep.fetchSql)); } catch (err) { return fail(res, `Query failed: ${err}`); }
       }
       case 'getacudb': {
         const sqlText = q['sql']; if (!sqlText) return fail(res, 'Missing sql param');
-        try { return ok(res, await query(config.mssql, decodeURIComponent(sqlText))); } catch (err) { return fail(res, `SQL error: ${err}`); }
+        try { return ok(res, await query(config.sqlConnectionString, decodeURIComponent(sqlText))); } catch (err) { return fail(res, `SQL error: ${err}`); }
       }
       case 'getsqllitedb': {
         const table = (q['table'] ?? '').toLowerCase();

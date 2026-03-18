@@ -120,7 +120,7 @@ function buildSalesOrder(po: Edi850Header, customer: AcuCustomerRow): AcuSalesOr
 }
 
 async function lookupCustomer(buyerCode: string, config: AppConfig): Promise<AcuCustomerRow | null> {
-  const rows = await query<AcuCustomerRow>(config.mssql,
+  const rows = await query<AcuCustomerRow>(config.sqlConnectionString,
     `SELECT ba.AcctCD AS CustID, l.LocationCD AS LocationCode, br.BranchCD AS BranchCD,
        ISNULL(ba.Flag850, 0) AS Flag850, ISNULL(ba.Flag855, 0) AS Flag855
      FROM BAccount ba

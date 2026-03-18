@@ -33,10 +33,6 @@ export async function loadConfig(azure: AzureConfig): Promise<AppConfig> {
     acuPassword,
     acuTenant,
     acuBranch,
-    mssqlServer,
-    mssqlDatabase,
-    mssqlUser,
-    mssqlPassword,
   ] = await Promise.all([
     getSecret('ACU-BASE-URL'),
     getSecret('ACU-COMPANY-ID'),
@@ -44,10 +40,6 @@ export async function loadConfig(azure: AzureConfig): Promise<AppConfig> {
     getSecret('ACU-PASSWORD'),
     getSecret('ACU-TENANT'),
     getOptionalSecret('ACU-BRANCH', ''),
-    getSecret('MSSQL-SERVER'),
-    getSecret('MSSQL-DATABASE'),
-    getSecret('MSSQL-USER'),
-    getSecret('MSSQL-PASSWORD'),
   ]);
 
   const blobs: BlobConfig = {
@@ -73,13 +65,7 @@ export async function loadConfig(azure: AzureConfig): Promise<AppConfig> {
       branch:    acuBranch,
       version:   parseInt(process.env['ACU_VERSION'] ?? '15', 10),
     },
-    mssql: {
-      server:   mssqlServer,
-      database: mssqlDatabase,
-      user:     mssqlUser,
-      password: mssqlPassword,
-      port:     parseInt(process.env['MSSQL_PORT'] ?? '1433', 10),
-    },
+    sqlConnectionString: requiredEnv('SQL_CONNECTION_STRING'),
     blobs,
   };
 }
