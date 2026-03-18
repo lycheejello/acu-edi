@@ -29,7 +29,7 @@ function buildEdi810(invoiceNo: string, rows: AcuInvoiceRow[], template: string,
 
 export async function runEdi810Endpoint(endpoint: Endpoint, config: AppConfig, storage: BlobStorageClient): Promise<ProcessResult> {
   let processed = 0, skipped = 0;
-  const rows = await query<AcuInvoiceRow>(config.sqlConnectionString, endpoint.fetchSql);
+  const rows = await query<AcuInvoiceRow>(config.mssql, endpoint.fetchSql);
   if (rows.length === 0) return { success: true, message: 'No 810 invoices to process' };
   const invoices = groupByInvoice(rows);
   for (const [invoiceNo, invoiceRows] of invoices) {

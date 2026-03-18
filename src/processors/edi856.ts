@@ -33,7 +33,7 @@ function buildEdi856(shipmentNbr: string, rows: AcuShipmentRow[], template: stri
 
 export async function runEdi856Endpoint(endpoint: Endpoint, config: AppConfig, storage: BlobStorageClient): Promise<ProcessResult> {
   let processed = 0, skipped = 0;
-  const rows = await query<AcuShipmentRow>(config.sqlConnectionString, endpoint.fetchSql);
+  const rows = await query<AcuShipmentRow>(config.mssql, endpoint.fetchSql);
   if (rows.length === 0) return { success: true, message: 'No 856 shipments to process' };
   const shipments = groupByShipment(rows);
   for (const [shipmentNbr, shipRows] of shipments) {

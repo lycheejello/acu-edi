@@ -35,7 +35,7 @@ async function start(): Promise<void> {
 
   // ── SQL Server (warm up connection) ───────────────────────────────────────
   try {
-    await getPool(config.sqlConnectionString);
+    await getPool(config.mssql);
   } catch (err) {
     logger.warn(`SQL Server connection failed at startup: ${err}`);
     // Non-fatal — will retry on first query

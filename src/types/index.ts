@@ -3,7 +3,7 @@
 export interface AppConfig {
   port: number;
   acu: AcuConfig;
-  sqlConnectionString: string;
+  mssql: MssqlConfig;
   azure: AzureConfig;
   blobs: BlobConfig;
 }
@@ -18,6 +18,13 @@ export interface AcuConfig {
   version: number;
 }
 
+export interface MssqlConfig {
+  server: string;
+  database: string;
+  user: string;
+  password: string;
+  port: number;
+}
 
 export interface AzureConfig {
   keyVaultUrl: string;
